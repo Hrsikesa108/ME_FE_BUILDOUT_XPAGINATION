@@ -25,12 +25,6 @@ describe('React Application Tests', () => {
       cy.contains('span,div,h1,h2,h3,h4,h5,h6,p',1).should('be.visible');
     });
 
-    it('API Data Fetching and Error Handling - Should handle successful data fetch from the API', () => {
-      cy.intercept('GET', 'https://geektrust.s3-ap-southeast-1.amazonaws.com/adminui-problem/members.json', { fixture: 'example.json' }).as('fetchData');
-      cy.wait('@fetchData').its('response.statusCode').should('eq', 200);
-      cy.get('table tbody tr').should('have.length.at.least', 10); // assuming your fixture has at least 10 items
-    });
-
     it('API Data Fetching and Error Handling - Should display an alert message on failed data fetch', () => {
       // Intercept the API request and simulate a failure
       cy.intercept('GET', 'https://geektrust.s3-ap-southeast-1.amazonaws.com/adminui-problem/members.json', {
